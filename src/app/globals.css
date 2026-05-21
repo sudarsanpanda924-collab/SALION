@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --gold: #d4af37;
+  --light-gold: #f4e4a6;
+  --muted: #b8b8b8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-gold: var(--gold);
+  --color-light-gold: var(--light-gold);
+  --color-muted: var(--muted);
+  --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.35);
+  color: #ffffff;
+}
+
+.glass-panel {
+  border: 1px solid rgba(244, 228, 166, 0.16);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03)),
+    rgba(10, 10, 10, 0.72);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(22px);
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #ffffff 0%, #f4e4a6 35%, #d4af37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-ring {
+  box-shadow:
+    0 0 0 1px rgba(212, 175, 55, 0.26),
+    0 24px 90px rgba(212, 175, 55, 0.08);
+}
+
+.section-shell {
+  position: relative;
+  padding: 96px 0;
+}
+
+@media (max-width: 768px) {
+  .section-shell {
+    padding: 72px 0;
+  }
+}
+
+.luxury-grid {
+  background-image:
+    linear-gradient(rgba(244, 228, 166, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 228, 166, 0.055) 1px, transparent 1px);
+  background-size: 82px 82px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 72%, transparent);
+}
+
+.aurora-gold {
+  background:
+    radial-gradient(circle at 22% 20%, rgba(244, 228, 166, 0.16), transparent 34%),
+    radial-gradient(circle at 80% 12%, rgba(212, 175, 55, 0.12), transparent 30%),
+    radial-gradient(circle at 50% 88%, rgba(255, 255, 255, 0.07), transparent 35%);
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
